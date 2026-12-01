@@ -14,11 +14,11 @@ import java.util.Date;
 public class Employee {
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
-    Long id;
-    String name;
-    String email;
-    Long phoneNo;
-    String department;
-    Long salary;
-    Date joinDate;
+    private Long id;
+    private String name;
+    private String email;
+    private Long phoneNo;
+    private String department;
+    private Long salary;
+    private Date joinDate;
 }
