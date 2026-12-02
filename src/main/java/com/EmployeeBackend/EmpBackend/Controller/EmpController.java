@@ -2,6 +2,7 @@ package com.EmployeeBackend.EmpBackend.Controller;
 
 import com.EmployeeBackend.EmpBackend.Entity.Employee;
 import com.EmployeeBackend.EmpBackend.Service.EmpService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,12 +25,12 @@ public class EmpController {
     }
 
     @PostMapping
-    public String addEmployee(@RequestBody Employee employee){
+    public String addEmployee(@Valid @RequestBody Employee employee){
         System.out.print("hloo");
         return service.addEmployee(employee);
     }
     @PutMapping("/{id}")
-    public String updateEmployee(@PathVariable Long id,@RequestBody Employee employee){
+    public String updateEmployee(@Valid @PathVariable Long id,@RequestBody Employee employee){
         return service.updateEmployee(id, employee);
     }
 

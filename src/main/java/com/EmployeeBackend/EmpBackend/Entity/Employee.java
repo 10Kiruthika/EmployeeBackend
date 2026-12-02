@@ -1,6 +1,7 @@
 package com.EmployeeBackend.EmpBackend.Entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,10 +16,15 @@ public class Employee {
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Long id;
+    @NotBlank(message="Name is required")
     private String name;
+    @Email(message="Enter a valid email")
     private String email;
     private Long phoneNo;
     private String department;
+    @NotNull(message="Salary is required")
+    @Positive(message="Salary should be greater than zero")
+    @Min(value=15000, message="Salary should be minimum 15000")
     private Long salary;
     private Date joinDate;
 }

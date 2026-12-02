@@ -1,5 +1,6 @@
 package com.EmployeeBackend.EmpBackend.Service;
 
+import com.EmployeeBackend.EmpBackend.EmployeeNotFound;
 import com.EmployeeBackend.EmpBackend.Entity.Employee;
 import com.EmployeeBackend.EmpBackend.Repository.EmpRepository;
 import org.springframework.stereotype.Service;
@@ -15,8 +16,15 @@ public class EmpService {
     }
 
     public String addEmployee(Employee employee) {
-        repo.save(employee);
-        return "Employee created Successfully";
+
+        if(repo.existsByEmail(employee.getEmail())){
+            throw new RuntimeException("Employee email already exists");
+        }
+        else{
+            repo.save(employee);
+            return "Employee created Successfully";
+        }
+
 
     }
 
@@ -25,12 +33,12 @@ public class EmpService {
     }
 
     public Employee getEmployee(Long id) {
-        return repo.findById(id).orElseThrow(()->new RuntimeException("Employee not found"));
+        return repo.findById(id).orElseThrow(()->new EmployeeNotFound("Employee not found"));
     }
 
     public String updateEmployee(Long id,Employee employee) {
         try{
-            Employee emp=repo.findById(id).orElseThrow(()->new RuntimeException("Employee not found"));
+            Employee emp=repo.findById(id).orElseThrow(()->new EmployeeNotFound("Employee not found"));
             emp.setName(employee.getName());
             emp.setEmail(employee.getEmail());
             emp.setDepartment(employee.getDepartment());
@@ -41,18 +49,15 @@ public class EmpService {
             return "Employee updated successfully";
         }
         catch(Exception e){
-            return "Employee not found";
+            throw new EmployeeNotFound("Employee not found");
         }
     }
 
     public String deleteEmployee(Long id) {
-        try{
-            repo.findById(id).orElseThrow(()->new RuntimeException());
+
+            repo.findById(id).orElseThrow(()->new EmployeeNotFound("Employee not found"));
             repo.deleteById(id);
             return "Employee deleted successfully";
-        }
-        catch(Exception e){
-            return "Employee not found";
-        }
+
     }
 }
