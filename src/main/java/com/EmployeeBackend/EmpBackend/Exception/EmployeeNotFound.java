@@ -1,6 +1,4 @@
-package com.EmployeeBackend.EmpBackend;
-
-import org.springframework.context.MessageSourceResolvable;
+package com.EmployeeBackend.EmpBackend.Exception;
 
 public class EmployeeNotFound extends RuntimeException{
 

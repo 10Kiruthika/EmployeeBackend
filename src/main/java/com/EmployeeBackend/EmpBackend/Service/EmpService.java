@@ -1,8 +1,12 @@
 package com.EmployeeBackend.EmpBackend.Service;
 
-import com.EmployeeBackend.EmpBackend.EmployeeNotFound;
+import com.EmployeeBackend.EmpBackend.Exception.DuplicateEmailException;
+import com.EmployeeBackend.EmpBackend.Exception.EmployeeNotFound;
 import com.EmployeeBackend.EmpBackend.Entity.Employee;
 import com.EmployeeBackend.EmpBackend.Repository.EmpRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,7 +22,7 @@ public class EmpService {
     public String addEmployee(Employee employee) {
 
         if(repo.existsByEmail(employee.getEmail())){
-            throw new RuntimeException("Employee email already exists");
+            throw new DuplicateEmailException("Employee email already exists");
         }
         else{
             repo.save(employee);
@@ -28,8 +32,8 @@ public class EmpService {
 
     }
 
-    public List<Employee> getAllEmployees() {
-        return repo.findAll();
+    public Page<Employee> getAllEmployees(int page, int size) {
+        return repo.findAll(PageRequest.of(page,size));
     }
 
     public Employee getEmployee(Long id) {
@@ -37,7 +41,7 @@ public class EmpService {
     }
 
     public String updateEmployee(Long id,Employee employee) {
-        try{
+
             Employee emp=repo.findById(id).orElseThrow(()->new EmployeeNotFound("Employee not found"));
             emp.setName(employee.getName());
             emp.setEmail(employee.getEmail());
@@ -47,10 +51,7 @@ public class EmpService {
             emp.setJoinDate(employee.getJoinDate());
             repo.save(emp);
             return "Employee updated successfully";
-        }
-        catch(Exception e){
-            throw new EmployeeNotFound("Employee not found");
-        }
+
     }
 
     public String deleteEmployee(Long id) {
@@ -59,5 +60,12 @@ public class EmpService {
             repo.deleteById(id);
             return "Employee deleted successfully";
 
+    }
+
+    public List<Employee> getSortedEmployees(String sortBy, String direction) {
+        Sort sort=direction.equalsIgnoreCase("desc") ?
+                Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
+
+        return repo.findAll(sort);
     }
 }

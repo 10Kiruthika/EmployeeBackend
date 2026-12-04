@@ -4,6 +4,7 @@ import com.EmployeeBackend.EmpBackend.Entity.Employee;
 import com.EmployeeBackend.EmpBackend.Service.EmpService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,9 +15,9 @@ public class EmpController {
     @Autowired
     EmpService service;
 
-    @GetMapping
-    public List<Employee> getAllEmployees(){
-        return service.getAllEmployees();
+    @GetMapping()
+    public Page<Employee> getAllEmployees(@RequestParam int page, @RequestParam int size){
+        return service.getAllEmployees(page,size);
     }
 
     @GetMapping("/{id}")
@@ -24,13 +25,20 @@ public class EmpController {
         return service.getEmployee(id);
     }
 
+    @GetMapping("/sort")
+    public List<Employee> getSortedEmployees(@RequestParam String sortBy, String direction){
+        return service.getSortedEmployees(sortBy, direction);
+    }
+
+
     @PostMapping
     public String addEmployee(@Valid @RequestBody Employee employee){
         System.out.print("hloo");
         return service.addEmployee(employee);
     }
     @PutMapping("/{id}")
-    public String updateEmployee(@Valid @PathVariable Long id,@RequestBody Employee employee){
+    public String updateEmployee( @PathVariable Long id,
+                                  @Valid @RequestBody Employee employee){
         return service.updateEmployee(id, employee);
     }
 
@@ -38,4 +46,6 @@ public class EmpController {
     public String deleteEmployee(@PathVariable Long id){
         return service.deleteEmployee(id);
     }
+
+
 }

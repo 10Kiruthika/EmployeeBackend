@@ -18,6 +18,8 @@ public class Employee {
     private Long id;
     @NotBlank(message="Name is required")
     private String name;
+
+    @NotBlank(message = "Email is required")
     @Email(message="Enter a valid email")
     private String email;
     private Long phoneNo;
