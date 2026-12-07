@@ -30,6 +30,16 @@ public class EmpController {
         return service.getSortedEmployees(sortBy, direction);
     }
 
+    @GetMapping("/search")
+    public Employee getSearchEmployee(@RequestParam String search){
+        return service.getSearchEmployee(search);
+    }
+
+    @GetMapping("/filter")
+    public List<Employee> getFilterEmployees(@RequestParam String department){
+        return service.getFilterEmployees(department);
+    }
+
 
     @PostMapping
     public String addEmployee(@Valid @RequestBody Employee employee){

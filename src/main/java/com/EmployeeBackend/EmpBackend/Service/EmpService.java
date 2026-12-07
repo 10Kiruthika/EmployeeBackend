@@ -36,8 +36,23 @@ public class EmpService {
         return repo.findAll(PageRequest.of(page,size));
     }
 
+    public List<Employee> getSortedEmployees(String sortBy, String direction) {
+        Sort sort=direction.equalsIgnoreCase("desc") ?
+                Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
+
+        return repo.findAll(sort);
+    }
+
     public Employee getEmployee(Long id) {
         return repo.findById(id).orElseThrow(()->new EmployeeNotFound("Employee not found"));
+    }
+
+    public Employee getSearchEmployee(String search) {
+        return repo.findByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(search,search);
+    }
+
+    public List<Employee> getFilterEmployees(String department) {
+        return repo.findByDepartment(department);
     }
 
     public String updateEmployee(Long id,Employee employee) {
@@ -62,10 +77,6 @@ public class EmpService {
 
     }
 
-    public List<Employee> getSortedEmployees(String sortBy, String direction) {
-        Sort sort=direction.equalsIgnoreCase("desc") ?
-                Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
 
-        return repo.findAll(sort);
-    }
+
 }
