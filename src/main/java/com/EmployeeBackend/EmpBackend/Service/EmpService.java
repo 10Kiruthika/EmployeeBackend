@@ -1,8 +1,11 @@
 package com.EmployeeBackend.EmpBackend.Service;
 
+import com.EmployeeBackend.EmpBackend.Entity.Department;
+import com.EmployeeBackend.EmpBackend.Exception.DepartmentNotFound;
 import com.EmployeeBackend.EmpBackend.Exception.DuplicateEmailException;
 import com.EmployeeBackend.EmpBackend.Exception.EmployeeNotFound;
 import com.EmployeeBackend.EmpBackend.Entity.Employee;
+import com.EmployeeBackend.EmpBackend.Repository.DepartmentRepository;
 import com.EmployeeBackend.EmpBackend.Repository.EmpRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -14,20 +17,28 @@ import java.util.List;
 @Service
 public class EmpService {
 
-    EmpRepository repo;
-    EmpService(EmpRepository repo){
+    private final EmpRepository repo;
+    private final DepartmentRepository departRepo;
+    EmpService(EmpRepository repo, DepartmentRepository departRepo){
+
         this.repo=repo;
+        this.departRepo=departRepo;
     }
 
-    public String addEmployee(Employee employee) {
+    public String addEmployee(Employee employee, Long departmentCode) {
 
         if(repo.existsByEmail(employee.getEmail())){
             throw new DuplicateEmailException("Employee email already exists");
         }
-        else{
-            repo.save(employee);
-            return "Employee created Successfully";
+
+        Department department=departRepo.findByDepartmentCode(departmentCode);
+        if(department==null){
+            throw new DepartmentNotFound();
         }
+        employee.setDepartment(department);
+        repo.save(employee);
+        return "Employee created Successfully";
+
 
 
     }
@@ -47,12 +58,12 @@ public class EmpService {
         return repo.findById(id).orElseThrow(()->new EmployeeNotFound("Employee not found"));
     }
 
-    public Employee getSearchEmployee(String search) {
+    public List<Employee> getSearchEmployee(String search) {
         return repo.findByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(search,search);
     }
 
-    public List<Employee> getFilterEmployees(String department) {
-        return repo.findByDepartment(department);
+    public List<Employee> getFilterEmployees(String departmentName) {
+        return repo.findByDepartment_DepartmentNameIgnoreCase(departmentName);
     }
 
     public String updateEmployee(Long id,Employee employee) {

@@ -31,7 +31,8 @@ public class EmpController {
     }
 
     @GetMapping("/search")
-    public Employee getSearchEmployee(@RequestParam String search){
+    public List<Employee> getSearchEmployee(@RequestParam String search){
+
         return service.getSearchEmployee(search);
     }
 
@@ -40,12 +41,11 @@ public class EmpController {
         return service.getFilterEmployees(department);
     }
 
-
     @PostMapping
-    public String addEmployee(@Valid @RequestBody Employee employee){
-        System.out.print("hloo");
-        return service.addEmployee(employee);
+    public String addEmployee(@Valid @RequestBody Employee employee, @RequestParam Long departmentCode){
+        return service.addEmployee(employee, departmentCode);
     }
+
     @PutMapping("/{id}")
     public String updateEmployee( @PathVariable Long id,
                                   @Valid @RequestBody Employee employee){

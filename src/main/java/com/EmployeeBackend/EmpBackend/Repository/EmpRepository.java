@@ -11,7 +11,7 @@ public interface EmpRepository extends JpaRepository<Employee, Long> {
 
     public boolean existsByEmail(String email);
 
-    public Employee findByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(String name, String email);
+    public List<Employee> findByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(String name, String email);
 
-    public List<Employee> findByDepartment(String department);
+    public List<Employee> findByDepartment_DepartmentNameIgnoreCase(String departmentName);
 }

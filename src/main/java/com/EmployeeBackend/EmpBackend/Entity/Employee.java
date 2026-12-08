@@ -23,7 +23,10 @@ public class Employee {
     @Email(message="Enter a valid email")
     private String email;
     private Long phoneNo;
-    private String department;
+    @ManyToOne
+    @JoinColumn(name="department_id")
+    private Department department;
+
     @NotNull(message="Salary is required")
     @Positive(message="Salary should be greater than zero")
     @Min(value=15000, message="Salary should be minimum 15000")
